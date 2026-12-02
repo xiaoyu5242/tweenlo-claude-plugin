@@ -44,6 +44,7 @@ return function (u, k, S) {
 
 ## Canvas
 - 16:9 is 1280×720 and 9:16 is 720×1280; read them from `W` and `H`. Subtitles are drawn below `config.subtitleTop` returned by get_project. Visuals are vector drawings that can be redrawn at a higher resolution on export without changing the code.
+- Keep the top left corner free for the whole shot (about 260×70 px from the corner): don't draw text or the main subject there. The shot title label sits there at first, and exported videos show the Tweenlo mark there afterwards.
 - The runner draws subtitles, fades and the shot title label (top left, first 3 seconds); `label: false` turns the label off (usually for the opening shot). The user can also hide subtitles and labels in the website player and export, so never draw your own copy of either in shot code, and don't rely on them being visible.
 
 ## Timeline

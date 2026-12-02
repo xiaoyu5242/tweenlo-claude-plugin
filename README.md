@@ -1,42 +1,31 @@
-# tweenlo plugin
+# Tweenlo plugin
 
-Lets Claude turn an article into an explainer animation in a single conversation and save it to the Tweenlo website (script, shared modules and the code of each shot).
+Turn an article into a narrated explainer animation in one conversation with Claude. The result is saved to your [Tweenlo](https://tweenlo.com) account, where you add voice-over, preview it and export a video.
 
-## Installation
-1. Install the plugin in Claude: from the plugin directory, or go to Customize → Plugins → Add → Upload plugin and upload a zip of this repository.
-2. Open the plugin's Connectors tab, connect once and sign in to your [Tweenlo](https://tweenlo.com) account.
-3. Turn on code execution (the skill renders in a sandbox to check its own work).
+## Setup
+1. Install the plugin from the plugin directory, or upload a zip of this repository under Customize → Plugins → Add → Upload plugin.
+2. Open the plugin's Connectors tab, connect, and sign in to your Tweenlo account.
+3. Turn on code execution, so Claude can check the visuals it draws.
+4. Optional: to avoid repeated approval prompts, set the Tweenlo tools to **Always allow** under the connector's Tool permissions. Claude can then change your Tweenlo projects, including deleting shots, without asking each time.
 
 ## Usage
-Click “Copy prompt” on an episode page of the website to get a prompt, for example:
+Click “Copy prompt” on an episode page of the website, or write for example:
 - Use tweenlo to make the full animation for project ep_xxx
 - Use tweenlo to redo shot map of project ep_xxx
 - Use tweenlo to edit shot map of project ep_xxx: make the arrow move more slowly
 - Use tweenlo to edit shared module mod_xxx (preview it in project ep_xxx): make the whale a darker color
 
-## Data
-**Sent to and saved on the Tweenlo website (under the account you signed in with):**
-- the script (spoken text and subtitles) and the art style description;
-- the JavaScript animation code of shared modules and shots (drawn live in the browser; it is not a video file);
-- the name, version and file name of data packages a shot needs (such as map data), not the file contents;
-- the project IDs and change requests you give in the conversation.
+## Your data
+- **Saved to your Tweenlo account:** your article, the script and subtitles, the art style, the animation code, and the names of data packages it uses (such as world maps). Don't submit content you don't want stored there.
+- **Never sent by the plugin:** audio, or the screenshots from the visual check. Voice-over is added on the website.
+- Claude may search the web for visual reference, using only the names of objects, not your article text.
+- Your project is read or changed only when you ask Claude to work on it.
 
-**Not sent:**
-- Any audio. The plugin doesn't record or process speech and has no way to upload audio. You add voice-over separately on the website (system speech, recording or imported audio), which is a feature of the website itself.
-- Screenshots and contact sheets produced by the render check. They are only viewed in the code execution sandbox on your side; the plugin can't upload images.
-
-**Also:**
-- Claude may search the web for reference material (search terms contain only the names of objects, not your article text). Reference material is not saved to the website.
-- You need a Tweenlo website account and must authorize it on the Connectors tab.
-- Project data is only read or written when you ask Claude to make or change an animation.
-- Your article is saved on the website along with the script, so don't submit content you don't want stored there.
-
-## Notes
-- `skills/make-animation/scripts/runner.js` is the same animation runner the website uses, so what the render check draws matches the website.
-- No speech model is included: line durations are estimated and pronunciation isn't checked. Real voice-over is done on the website with system speech, recording or imported audio.
+## Good to know
+- Line durations are estimated and pronunciation isn't checked until you add voice-over on the website.
+- `runner.js` is the same animation runner the website uses.
 
 ## Privacy, support and license
-- [Privacy policy](https://tweenlo.com/privacy) · [Terms of service](https://tweenlo.com/terms)
-- Questions and bug reports: [GitHub issues](https://github.com/xiaoyu5242/tweenlo-claude-plugin/issues)
-- Proprietary software, © CYBERBARD LTD, all rights reserved: you may only install and run it unmodified, for use with Tweenlo. See [LICENSE](LICENSE). Bundled third-party software is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- This repository is generated from a private source repository on each release, so pull requests can't be merged here. Please open an issue instead.
+- [Privacy policy](https://tweenlo.com/privacy) · [Terms of service](https://tweenlo.com/terms) · [Report an issue](https://github.com/xiaoyu5242/tweenlo-claude-plugin/issues)
+- Proprietary software, © CYBERBARD LTD. You may only install and run it unmodified, for use with Tweenlo. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+- This repository is generated on each release, so pull requests can't be merged here.

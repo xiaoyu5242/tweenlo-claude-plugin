@@ -1617,12 +1617,12 @@ var AnimRunner = (() => {
     };
   }
   function graticule() {
-    var x12, x02, X12, X02, y12, y02, Y12, Y02, dx = 10, dy = dx, DX = 90, DY = 360, x, y, X, Y, precision = 2.5;
+    var x12, x02, X12, X02, y12, y02, Y12, Y02, dx = 10, dy = dx, DX = 90, DY = 360, x, y, X3, Y, precision = 2.5;
     function graticule2() {
       return { type: "MultiLineString", coordinates: lines() };
     }
     function lines() {
-      return range(ceil(X02 / DX) * DX, X12, DX).map(X).concat(range(ceil(Y02 / DY) * DY, Y12, DY).map(Y)).concat(range(ceil(x02 / dx) * dx, x12, dx).filter(function(x2) {
+      return range(ceil(X02 / DX) * DX, X12, DX).map(X3).concat(range(ceil(Y02 / DY) * DY, Y12, DY).map(Y)).concat(range(ceil(x02 / dx) * dx, x12, dx).filter(function(x2) {
         return abs(x2 % DX) > epsilon;
       }).map(x)).concat(range(ceil(y02 / dy) * dy, y12, dy).filter(function(y2) {
         return abs(y2 % DY) > epsilon;
@@ -1637,9 +1637,9 @@ var AnimRunner = (() => {
       return {
         type: "Polygon",
         coordinates: [
-          X(X02).concat(
+          X3(X02).concat(
             Y(Y12).slice(1),
-            X(X12).reverse().slice(1),
+            X3(X12).reverse().slice(1),
             Y(Y02).reverse().slice(1)
           )
         ]
@@ -1684,7 +1684,7 @@ var AnimRunner = (() => {
       precision = +_;
       x = graticuleX(y02, y12, 90);
       y = graticuleY(x02, x12, precision);
-      X = graticuleX(Y02, Y12, 90);
+      X3 = graticuleX(Y02, Y12, 90);
       Y = graticuleY(X02, X12, precision);
       return graticule2;
     };
@@ -3076,6 +3076,63 @@ var AnimRunner = (() => {
   // src/runner/geo.ts
   var geo = { ...d3_geo_exports, feature: feature_default, mesh: mesh_default, merge: merge_default, neighbors: neighbors_default };
 
+  // src/runner/watermark.ts
+  var NAME = "Tweenlo";
+  var FONT = '600 22.7px "Helvetica Neue",Arial,sans-serif';
+  var BLUE = "#5B6CF0";
+  var ORANGE = "#EA6A0A";
+  var DARK = "#0c101c";
+  var ICON = 25.2;
+  var GAP = 7;
+  var X = 30;
+  var CY = 36;
+  var MARK_AREA = { x: X, y: CY - ICON / 2, w: 130, h: ICON };
+  var LIGHT = 0.65;
+  function luminance(px) {
+    let sum = 0;
+    for (let i = 0; i < px.length; i += 4) sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+    return px.length ? sum / (px.length / 4) / 255 : 0;
+  }
+  var isLight = (px) => luminance(px) > LIGHT;
+  function drawWatermark(g, light, alpha) {
+    if (alpha <= 3e-3) return;
+    g.save();
+    g.globalAlpha = 0.85 * Math.min(1, alpha);
+    if (!light) {
+      g.shadowColor = "rgba(0,0,0,0.65)";
+      g.shadowBlur = 6;
+      g.shadowOffsetY = 1;
+    }
+    g.save();
+    g.translate(X, CY - ICON / 2);
+    g.scale(ICON / 52, ICON / 52);
+    g.translate(-6, -6);
+    const line = light ? BLUE : "#ffffff";
+    g.beginPath();
+    g.moveTo(16, 48);
+    g.bezierCurveTo(36, 48, 28, 16, 48, 16);
+    g.strokeStyle = line;
+    g.lineWidth = 6;
+    g.lineCap = "round";
+    g.stroke();
+    g.beginPath();
+    g.arc(16, 48, 7, 0, Math.PI * 2);
+    g.fillStyle = line;
+    g.fill();
+    g.beginPath();
+    g.arc(48, 16, 8, 0, Math.PI * 2);
+    g.fillStyle = ORANGE;
+    g.fill();
+    g.restore();
+    g.font = FONT;
+    g.direction = "ltr";
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.fillStyle = light ? DARK : "#ffffff";
+    g.fillText(NAME, X + ICON + GAP, CY + 1);
+    g.restore();
+  }
+
   // src/runner/timeline.ts
   var LEAD = 0.9;
   var TAIL = 0.9;
@@ -3146,7 +3203,7 @@ var AnimRunner = (() => {
     }
     info;
   };
-  var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif';
+  var FONT2 = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif';
   var FADE = "#020c1c";
   var dirOf = (s) => /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u.test(s) ? "rtl" : "ltr";
   var ARGS = ["g", "W", "H", "data", "geo", "mouth"];
@@ -3163,6 +3220,7 @@ var AnimRunner = (() => {
     let labels = [];
     let sub = SUB_DEFAULT;
     let sections = [];
+    let light = [];
     let state = { mouth: {} };
     const syntax = (kind, id, code) => {
       try {
@@ -3185,6 +3243,7 @@ var AnimRunner = (() => {
       tl = inp.timeline;
       sections = [];
       draws = [];
+      light = [];
       for (const m of inp.modules) syntax("module", m.id, m.code);
       for (const s of inp.shots) syntax("shot", s.id, s.code);
       let src = "";
@@ -3251,7 +3310,7 @@ var AnimRunner = (() => {
     };
     const txt = (s, x, y, size, color) => {
       ctx.save();
-      ctx.font = `700 ${size}px ${FONT}`;
+      ctx.font = `700 ${size}px ${FONT2}`;
       ctx.direction = dirOf(s);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -3259,6 +3318,32 @@ var AnimRunner = (() => {
       ctx.fillText(s, x, y);
       ctx.restore();
     };
+    function drawShot(i, u) {
+      const sc = tl.scenes[i];
+      const S = { ...sc, L: sc.lines.map((l) => l.s - sc.s) };
+      const k = (n, d = 0.6, delay = 0) => ease((u - S.L[n] - delay) / d);
+      ctx.save();
+      try {
+        draws[i](u, k, S);
+      } catch (e) {
+        ctx.restore();
+        throw new RunnerError(locate(e) ?? { kind: "runtime", id: sc.id, message: String(e.message) });
+      }
+      ctx.restore();
+    }
+    function probeLight(i, scale) {
+      const sc = tl.scenes[i], dur = sc.e - sc.s, mouth = state.mouth;
+      state = { mouth: {} };
+      try {
+        drawShot(i, Math.max(0, Math.min(dur - 0.5, Math.max(3.6, dur * 0.6))));
+        const a = MARK_AREA;
+        return isLight(ctx.getImageData(Math.round(a.x * scale), Math.round(a.y * scale), Math.max(1, Math.round(a.w * scale)), Math.max(1, Math.round(a.h * scale))).data);
+      } catch {
+        return false;
+      } finally {
+        state = { mouth };
+      }
+    }
     function render(t, o = {}) {
       if (!tl) throw new Error("Not loaded");
       const px = o.width ?? W;
@@ -3272,22 +3357,21 @@ var AnimRunner = (() => {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.globalAlpha = 1;
       const i = shotIndexAt(tl, t), sc = tl.scenes[i], u = t - sc.s;
-      const S = { ...sc, L: sc.lines.map((l) => l.s - sc.s) };
-      const k = (n, d = 0.6, delay = 0) => ease((u - S.L[n] - delay) / d);
-      ctx.save();
-      try {
-        draws[i](u, k, S);
-      } catch (e) {
-        ctx.restore();
-        throw new RunnerError(locate(e) ?? { kind: "runtime", id: sc.id, message: String(e.message) });
+      if (o.watermark && light[i] === void 0) {
+        light[i] = probeLight(i, scale);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.globalAlpha = 1;
       }
-      ctx.restore();
-      if (labels[i] && o.labels !== false) {
+      drawShot(i, u);
+      const hasLabel = labels[i] && o.labels !== false;
+      if (hasLabel) {
         const a = ease(u / 0.5) * (1 - ease((u - 2.6) / 0.5));
         if (a > 3e-3) {
           ctx.save();
           ctx.globalAlpha *= clamp(a);
-          ctx.font = `700 24px ${FONT}`;
+          ctx.font = `700 24px ${FONT2}`;
           ctx.direction = dirOf(sc.title);
           const label = `${String(i).padStart(2, "0")}\u3000${sc.title}`, w = ctx.measureText(label).width + 36;
           rr(20, 14, w, 44, 12, "#ffd166");
@@ -3301,7 +3385,7 @@ var AnimRunner = (() => {
       });
       if (cur && o.subtitles !== false) {
         const fs = sub.size, lh = Math.round(fs * 1.35), pad = Math.round(fs * 0.84);
-        ctx.font = `700 ${fs}px ${FONT}`;
+        ctx.font = `700 ${fs}px ${FONT2}`;
         const dir = dirOf(cur.t), rows = wrap(cur.t, W * 0.875), w = Math.max(...rows.map((r) => ctx.measureText(r).width)) + pad * 2, h = rows.length * lh + Math.round(fs * 0.58);
         const y = H - Math.round(H * sub.bottom) - h;
         if (sub.bgOpacity > 0) rr((W - w) / 2, y, w, h, Math.round(fs * 0.52), rgba(sub.bg, sub.bgOpacity));
@@ -3309,7 +3393,7 @@ var AnimRunner = (() => {
           const ty = y + h / 2 + (n - (rows.length - 1) / 2) * lh;
           if (sub.stroke || sub.bgOpacity < 0.3) {
             ctx.save();
-            ctx.font = `700 ${fs}px ${FONT}`;
+            ctx.font = `700 ${fs}px ${FONT2}`;
             ctx.direction = dir;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -3321,7 +3405,7 @@ var AnimRunner = (() => {
           }
           ctx.save();
           ctx.direction = dir;
-          ctx.font = `700 ${fs}px ${FONT}`;
+          ctx.font = `700 ${fs}px ${FONT2}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = sub.color;
@@ -3329,6 +3413,7 @@ var AnimRunner = (() => {
           ctx.restore();
         });
       }
+      if (o.watermark) drawWatermark(ctx, light[i], hasLabel ? ease((u - 3.1) / 0.5) : 1);
       const edge = Math.min(i ? clamp(u / 0.45) : 1, i < tl.scenes.length - 1 ? clamp((sc.e - t) / 0.45) : 1);
       if (edge < 1) {
         ctx.globalAlpha = 1 - edge;
