@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tweenlo": {
+      "type": "http",
+      "url": "https://tweenlo.com/api/mcp"
+    }
+  }
+}
