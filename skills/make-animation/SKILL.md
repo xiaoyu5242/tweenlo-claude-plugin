@@ -26,6 +26,7 @@ The format of input.json is described at the top of scripts/render.py.
 - When editing, read the latest version and change only what the user asked for this time: edit_script for lines and shots, edits for code.
 - Changing a shared module takes effect immediately in every episode of the series.
 - If the user denies a tool call, don't retry it or work around it on your own: stop, say what has and hasn't been saved, and that they can ask you to continue.
+- If the user's instruction names a change request (req_…), pass it as requestId on every save you make for that instruction. REQUEST_BLOCKED means the user cancelled or hasn't asked for the change: don't retry, drop the ID or find another way; stop and tell them to create a new change request on the website.
 - VERSION_CONFLICT means it was changed elsewhere: read it again, then edit.
 - If you can't finish (the material is unintelligible or can't become a video, the environment is unavailable, the service keeps failing): stop, and explain why and what has been saved.
 

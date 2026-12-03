@@ -2,6 +2,8 @@
 
 Turn an article into a narrated explainer animation in one conversation with Claude. The result is saved to your [Tweenlo](https://tweenlo.com) account, where you add voice-over, preview it and export a video.
 
+Claude writes the script and JavaScript drawing code for each shot. The plugin does not use image, video or audio generation models.
+
 ## Setup
 1. Install the plugin from the plugin directory, or upload a zip of this repository under Customize → Plugins → Add → Upload plugin.
 2. Open the plugin's Connectors tab, connect, and sign in to your Tweenlo account.

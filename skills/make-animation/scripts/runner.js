@@ -3097,7 +3097,7 @@ var AnimRunner = (() => {
   function drawWatermark(g, light, alpha) {
     if (alpha <= 3e-3) return;
     g.save();
-    g.globalAlpha = 0.85 * Math.min(1, alpha);
+    g.globalAlpha = 0.6 * Math.min(1, alpha);
     if (!light) {
       g.shadowColor = "rgba(0,0,0,0.65)";
       g.shadowBlur = 6;

@@ -1,7 +1,7 @@
 {
   "name": "tweenlo",
-  "version": "0.1.5",
-  "description": "Turn an article into an explainer animation and save it to the Tweenlo website",
+  "version": "0.1.6",
+  "description": "Turn an article into a code-drawn explainer animation and save it to the Tweenlo website",
   "author": { "name": "CYBERBARD LTD" },
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://tweenlo.com",
