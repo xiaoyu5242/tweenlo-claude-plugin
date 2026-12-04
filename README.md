@@ -7,7 +7,7 @@ Claude writes the script and JavaScript drawing code for each shot. The plugin d
 ## Setup
 1. Install the plugin from the plugin directory, or upload a zip of this repository under Customize → Plugins → Add → Upload plugin.
 2. Open the plugin's Connectors tab, connect, and sign in to your Tweenlo account.
-3. Turn on code execution, so Claude can check the visuals it draws.
+3. Turn on code execution, so Claude can check the visuals it draws. For this check, the plugin runs its bundled Python scripts, installs `playwright==1.65.2` (and its dependencies) with pip and downloads Chromium into the code execution environment. In Claude Code, that environment is your own computer.
 4. Optional: to avoid repeated approval prompts, set the Tweenlo tools to **Always allow** under the connector's Tool permissions. Claude can then change your Tweenlo projects, including deleting shots, without asking each time.
 
 ## Usage
