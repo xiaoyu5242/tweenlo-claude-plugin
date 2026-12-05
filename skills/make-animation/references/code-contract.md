@@ -36,7 +36,7 @@ return function (u, k, S) {
 };
 ```
 - The runner provides: `g` (canvas context), `W`, `H`, `data(id)`, `geo` (all d3-geo functions + topojson's feature/mesh/merge/neighbors), `mouth('narrator')` (current narration volume 0..1).
-- Use only the above, the standard drawing and math APIs, and names from shared modules. **No** DOM, network, time (`Date`), `Math.random` (use `rnd(seed)`), external images, `eval`, `fetch` or `import`.
+- Use only the above, the standard drawing and math APIs, and names from shared modules. **No** DOM, network, time (`Date`), `Math.random` (use `rnd(seed)`), external images, dynamic code evaluation or module imports.
 - Keep no state across frames; one-time computation before `return` is allowed. The runner calls save/restore around every draw.
 - A shot must `return` a draw function at the top level. Change an existing shot with save_shot's `edits` (same rules); omitted settings such as pauses and sounds keep their current value, and an empty value clears them.
 - Voice-over length is decided by the user's audio: `u` is real seconds. Put actions that need a minimum time into `lineMinSeconds`.
@@ -52,7 +52,7 @@ Line length = max(voice-over duration, lineMinSeconds); the pause after a line d
 
 ## Sound (saved as data with save_shot, not written in the draw function)
 - `sounds`: `[{name, lineId, at: 'start'|'end', offset, volume, sweep?}]`, name ∈ pop / whoosh / ding / bubble / sweep; `sweep` is only for sweep: `{fromHz, toHz, seconds ≤ 5}`.
-- `ambience`: `none | ocean | soft_pad` (the same ambience continues across shots).
+- `ambience`: `none`, `ocean` or `soft_pad` (the same ambience continues across shots).
 - `lineMinSeconds` / `pauseAfter`: seconds keyed by line ID.
 - The runner synthesizes the sounds in code.
 
@@ -62,6 +62,3 @@ Line length = max(voice-over duration, lineMinSeconds); the pause after a line d
 ## The base module (preinstalled in a new series)
 `clamp lerp ease back rnd C FONT alpha at text rr circle ell line poly arrow callout card spline TAU`.
 `C` is the palette, `text(s, x, y, size, {color, stroke, lw, w, align})` draws centered text, `alpha(a, fn)` and `at(x, y, s, fn, rot)` wrap drawing, and `card/callout/arrow` take a progress argument p (0..1) for entrance animations.
-
-## Input of render.py
-See the notes at the top of scripts/render.py: `config` (the config from get_project), `script`, `durations` (output of tts.py), `modules` (in load order, code from get_module), `shots` (`{id, code, options}`), `resources` (id → JSON file path).
