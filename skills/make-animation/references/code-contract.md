@@ -23,8 +23,11 @@ function whale(x, y, len, o = {}) {
 ## Shots (the code of save_shot)
 ```js
 const topo = data('land');                       // one-time computation (map paths etc.)
-const proj = geo.geoEquirectangular().fitSize([W, H * 0.8], { type: 'Sphere' });
-const land = new Path2D(geo.geoPath(proj)(geo.feature(topo, topo.objects.land)));
+const { geoEquirectangular, geoPath, feature } = geo;
+const proj = geoEquirectangular().fitSize([W, H * 0.8], { type: 'Sphere' });
+const toPath = geoPath(proj);
+const landShape = feature(topo, topo.objects.land);
+const land = new Path2D(toPath(landShape));
 
 return function (u, k, S) {
   // u: seconds elapsed in this shot

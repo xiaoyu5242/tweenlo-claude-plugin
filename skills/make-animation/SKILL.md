@@ -43,7 +43,7 @@ Look at the real frames yourself before saving; reading the code is not a check.
 
 # Series and language
 - The language is fixed per series. If config.language is empty (episode 1) you decide: follow an explicit request in the material, otherwise the article's language (the article wins if the title differs), and pass language (BCP-47: en, ja, zh-CN, zh-TW; yue for Cantonese) to save_script. If it isn't empty, use config.language even when the article is in another language.
-- The script, subtitles, shot titles and text drawn in the visuals all use the series language. For right-to-left languages set g.direction = 'rtl' when you draw text yourself.
+- The script, subtitles, shot titles and text drawn in the visuals all use the series language. For right-to-left languages switch the canvas text direction to right-to-left before you draw text yourself.
 - The website draws subtitles and the shot title label and the user can switch them off: never draw your own in shot code. Don't put anything in the subtitle area or the top left corner.
 - Until episode 1 is finished (script and all shots), the website doesn't accept scripts for other episodes.
 - Keep visuals consistent with artStyle and the existing modules; if artStyle is empty, write it in save_script.
