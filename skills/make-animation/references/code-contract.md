@@ -29,7 +29,9 @@ const land = new Path2D(geo.geoPath(proj)(geo.feature(topo, topo.objects.land)))
 return function (u, k, S) {
   // u: seconds elapsed in this shot
   // k(i, dur=.6, delay=0): eased progress 0..1 after line i starts (i counts from 0)
-  // S: { id, title, s, e, lines, L }; S.L[i] is the second within this shot at which line i starts
+  // S: { id, title, s, e, lines, L, D, p }; S.L[i] is the second within this shot at which line i starts,
+  //    S.D[i] is the length of line i in seconds (the real voice-over if recorded, otherwise an estimate from the text),
+  //    S.p(i) is the progress 0..1 through line i
   ocean(u);
   g.fillStyle = '#7fb89a'; g.fill(land);
   whale(W * 0.5 - 200 * k(1, 2), H * 0.45, 300, { t: u });
@@ -49,6 +51,8 @@ return function (u, k, S) {
 
 ## Timeline
 Line length = max(voice-over duration, lineMinSeconds); the pause after a line defaults to 0.4 s and can be overridden per line with pauseAfter; each shot has 0.9 s at its start and end. A shot depends only on `u`, `k` and `S`, so it adapts automatically when the user changes the voice-over.
+- Until the user records a line, its length is estimated from the text: about 4.5 characters per second for Chinese, Japanese and Cantonese, about 2.5 words per second for other languages, at least 0.8 s. The real recording replaces the estimate. Use the same numbers when you preview.
+- `k(i, dur)` takes a fixed number of seconds, so it doesn't stretch with the line: a shorter line cuts the motion off, a longer one leaves the picture idle. For motion that should fit the line, use `S.p(i)` or `k(i, S.D[i] * 0.5)`; for motion that must finish, raise `lineMinSeconds`.
 
 ## Sound (saved as data with save_shot, not written in the draw function)
 - `sounds`: `[{name, lineId, at: 'start'|'end', offset, volume, sweep?}]`, name ∈ pop / whoosh / ding / bubble / sweep; `sweep` is only for sweep: `{fromHz, toHz, seconds ≤ 5}`.
@@ -57,8 +61,8 @@ Line length = max(voice-over duration, lineMinSeconds); the pause after a line d
 - The runner synthesizes the sounds in code.
 
 ## Data resources
-`resources: [{id, package, version, file}]`, read in code with `data(id)`. Only allow-listed packages are accepted (currently `world-atlas@2.0.2`, e.g. `land-50m.json`); arbitrary URLs are not.
+`resources: [{id, package, version, file}]`, read in code with `data(id)`. Only an allow-listed dataset is accepted. Currently that is the world-atlas map data, version 2.0.2, file land-50m.
 
-## The base module (preinstalled in a new series)
+## The base module (already present in a new series)
 `clamp lerp ease back rnd C FONT alpha at text rr circle ell line poly arrow callout card spline TAU`.
 `C` is the palette, `text(s, x, y, size, {color, stroke, lw, w, align})` draws centered text, `alpha(a, fn)` and `at(x, y, s, fn, rot)` wrap drawing, and `card/callout/arrow` take a progress argument p (0..1) for entrance animations.

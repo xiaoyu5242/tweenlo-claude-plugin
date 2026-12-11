@@ -5,7 +5,7 @@ Turn an article into a narrated explainer animation in one conversation with Cla
 Claude writes the script and JavaScript drawing code for each shot. The plugin does not use image, video or audio generation models.
 
 ## Setup
-1. Install the plugin from the plugin directory, or upload a zip of this repository under Customize → Plugins → Add → Upload plugin.
+1. Add the plugin from the plugin directory.
 2. Open the plugin's Connectors tab, connect, and sign in to your Tweenlo account.
 3. Optional: to avoid repeated approval prompts, set the Tweenlo tools to **Always allow** under the connector's Tool permissions. Claude can then change your Tweenlo projects, including deleting shots, without asking each time.
 
@@ -28,5 +28,5 @@ Click “Copy prompt” on an episode page of the website, or write for example:
 
 ## Privacy, support and license
 - [Privacy policy](https://tweenlo.com/privacy) · [Terms of service](https://tweenlo.com/terms) · [Report an issue](https://github.com/xiaoyu5242/tweenlo-claude-plugin/issues)
-- Proprietary software, © CYBERBARD LTD. You may only install and run it unmodified, for use with Tweenlo. See [LICENSE](LICENSE).
+- Proprietary software, © CYBERBARD LTD. You may only use and run it unmodified, for use with Tweenlo. See [LICENSE](LICENSE).
 - This repository is generated on each release, so pull requests can't be merged here.
