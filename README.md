@@ -7,7 +7,7 @@ Claude writes the script and JavaScript drawing code for each shot. The plugin d
 ## Setup
 1. Add the plugin from the plugin directory.
 2. Open the plugin's Connectors tab, connect, and sign in to your Tweenlo account.
-3. Optional: to avoid repeated approval prompts, set the Tweenlo tools to **Always allow** under the connector's Tool permissions. Claude can then change your Tweenlo projects, including deleting shots, without asking each time.
+3. Claude asks for your approval when it first uses each Tweenlo tool. It reads a project with get_project and get_module, and changes it with save_script, edit_script, save_module, update_module and save_shot. Approve them as the prompts appear.
 
 ## Usage
 Click “Copy prompt” on an episode page of the website, or write for example:
