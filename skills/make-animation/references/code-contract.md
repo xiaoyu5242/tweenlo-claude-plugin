@@ -8,9 +8,9 @@ The style follows the blue whale animation: a **shared module** is a plain scrip
 const BELLY = '#b7cedd';
 function whale(x, y, len, o = {}) {
   // o: { t, amp, gape, pouch, rot, flip }
-  g.save();
-  /* ... */
-  g.restore();
+  at(x, y, len / 300, () => {
+    /* ... */
+  }, o.rot || 0);
 }
 ```
 - Only function declarations and `const` declarations (no destructuring) at the top level; computations run directly at the top level may only reference earlier modules and the module itself.
@@ -26,7 +26,7 @@ const topo = data('land');                       // one-time computation (map pa
 const { geoEquirectangular, geoPath, feature } = geo;
 const proj = geoEquirectangular().fitSize([W, H * 0.8], { type: 'Sphere' });
 const toPath = geoPath(proj);
-const landShape = feature(topo, topo.objects.land);
+const landShape = feature(topo, topo.objects['land']);
 const land = new Path2D(toPath(landShape));
 
 return function (u, k, S) {
@@ -41,7 +41,7 @@ return function (u, k, S) {
 };
 ```
 - The runner provides: `g` (canvas context), `W`, `H`, `data(id)`, `geo` (all d3-geo functions + topojson's feature/mesh/merge/neighbors), `mouth('narrator')` (current narration volume 0..1).
-- Use only the above, the standard drawing and math APIs, and names from shared modules. **No** DOM, network, time (`Date`), `Math.random` (use `rnd(seed)`), external images, dynamic code evaluation or module imports.
+- Use only the above, the standard drawing and math APIs, and names from shared modules. **No** page elements, nothing loaded from outside the runner (images, data or code), no clock (`Date`), no `Math.random` (use `rnd(seed)`) and no evaluating strings as code.
 - Keep no state across frames; one-time computation before `return` is allowed. The runner calls save/restore around every draw.
 - A shot must `return` a draw function at the top level. Change an existing shot with save_shot's `edits` (same rules); omitted settings such as pauses and sounds keep their current value, and an empty value clears them.
 - Voice-over length is decided by the user's audio: `u` is real seconds. Put actions that need a minimum time into `lineMinSeconds`.
