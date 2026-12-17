@@ -3,16 +3,7 @@
 The style follows the blue whale animation: a **shared module** is a plain script that only declares functions and constants; a **shot** is a function body that ends by returning a draw function. The runner puts the shared modules into one scope in order and then compiles each shot; local names in different shots don't affect each other. **The same input must draw the same frame.**
 
 ## Shared modules (save_module / update_module)
-```js
-// Example: a whale module. Only function and const declarations at the top level
-const BELLY = '#b7cedd';
-function whale(x, y, len, o = {}) {
-  // o: { t, amp, gape, pouch, rot, flip }
-  at(x, y, len / 300, () => {
-    /* ... */
-  }, o.rot || 0);
-}
-```
+A module is a list of top-level declarations, for example a colour constant for a character's belly and a function that draws the whole character at a position, a length and an options object (time, amplitude, rotation, flip), using the base module's `at` helper to place and scale it.
 - Only function declarations and `const` declarations (no destructuring) at the top level; computations run directly at the top level may only reference earlier modules and the module itself.
 - Names must not repeat across modules, and must not use the runner's reserved names: `g W H data geo mouth`.
 - Register every public function in `exports`: `{name, signature, summary}` (summary ≤ 60 characters). When updating a module, **don't delete or rename existing top-level names**.
@@ -21,25 +12,15 @@ function whale(x, y, len, o = {}) {
 - Recurring characters, settings and drawing helpers belong in modules so that every episode of the series can reuse them. The `summary` (≤ 200 characters) is what later episodes see in get_project; for a character include the name, role and key visual traits.
 
 ## Shots (the code of save_shot)
-```js
-const topo = data('land');                       // one-time computation (map paths etc.)
-const { geoEquirectangular, geoPath, feature } = geo;
-const proj = geoEquirectangular().fitSize([W, H * 0.8], { type: 'Sphere' });
-const toPath = geoPath(proj);
-const landShape = feature(topo, topo.objects['land']);
-const land = new Path2D(toPath(landShape));
-
-return function (u, k, S) {
-  // u: seconds elapsed in this shot
-  // k(i, dur=.6, delay=0): eased progress 0..1 after line i starts (i counts from 0)
-  // S: { id, title, s, e, lines, L, D, p }; S.L[i] is the second within this shot at which line i starts,
-  //    S.D[i] is the length of line i in seconds (the real voice-over if recorded, otherwise an estimate from the text),
-  //    S.p(i) is the progress 0..1 through line i
-  ocean(u);
-  g.fillStyle = '#7fb89a'; g.fill(land);
-  whale(W * 0.5 - 200 * k(1, 2), H * 0.45, 300, { t: u });
-};
-```
+A shot is a function body, written in this order:
+- First, optional one-time computation (map paths, constants). It runs once per shot.
+- Then it returns a draw function that takes `u`, `k` and `S`. It draws one frame each time it is called.
+- Inside the draw function, call shared module functions (for example the background, then the characters) and draw with the canvas context `g`, using `W` and `H` for positions.
+- `u`: seconds elapsed in this shot.
+- `k(i, dur=.6, delay=0)`: eased progress 0..1 after line i starts (i counts from 0).
+- `S`: `{ id, title, s, e, lines, L, D, p }`. `S.L[i]` is the second within this shot at which line i starts. `S.D[i]` is the length of line i in seconds (the real voice-over if recorded, otherwise an estimate from the text). `S.p(i)` is the progress 0..1 through line i.
+- Map data: `data('land')` gives the land topology, which `geo` can turn into a path (fit it to `W` and `H`) and fill.
+- Entrance motion, such as a character sliding in over 2 seconds when line 1 starts, comes from multiplying an offset by `k(1, 2)`.
 - The runner provides: `g` (canvas context), `W`, `H`, `data(id)`, `geo` (all d3-geo functions + topojson's feature/mesh/merge/neighbors), `mouth('narrator')` (current narration volume 0..1).
 - Use only the above, the standard drawing and math APIs, and names from shared modules. **No** page elements, nothing loaded from outside the runner (images, data or code), no clock (`Date`), no `Math.random` (use `rnd(seed)`) and no evaluating strings as code.
 - Keep no state across frames; one-time computation before `return` is allowed. The runner calls save/restore around every draw.
