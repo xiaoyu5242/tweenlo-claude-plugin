@@ -3,16 +3,11 @@
 Turn an article into an animated explainer video, just by chatting with Claude. Claude writes the script and draws every scene. The result is saved to your [Tweenlo](https://tweenlo.com) account, where you add your voice, preview it and export the video.
 
 ## What you can make
-These short clips were all made by Claude with this plugin, from an article. Every scene is drawn in code, so you can ask Claude to change any of it.
+These short clips were all made by Claude with this plugin, from an article. Every scene is drawn in code, so you can ask Claude to change any of it. You can watch the examples on the [Tweenlo website](https://tweenlo.com).
 
-**History story**: a Chinese-language story about Genghis Khan's childhood, with characters and scenery in a flat, illustrated style.
-![History story example](examples/history-story.gif)
-
-**Science story**: a Chinese-language story about a blue whale, told on a map with labels that appear as the story moves.
-![Science story example](examples/science-story.gif)
-
-**Workplace story**: an English explainer about how a small task grows into a bigger one, using simple objects and diagrams.
-![Workplace story example](examples/workplace-story.gif)
+- **History story**: a Chinese-language story about Genghis Khan's childhood, with characters and scenery in a flat, illustrated style.
+- **Science story**: a Chinese-language story about a blue whale, told on a map with labels that appear as the story moves.
+- **Workplace story**: an English explainer about how a small task grows into a bigger one, using simple objects and diagrams.
 
 ## How to start
 1. Add this plugin, open its Connectors tab, click Connect and sign in to your Tweenlo account.
@@ -42,5 +37,5 @@ Your episode page shows the real project ID to use in place of ep_xxx.
 ## Privacy, support and license
 - [Privacy policy](https://tweenlo.com/privacy) · [Terms of service](https://tweenlo.com/terms) · [Report an issue](https://github.com/xiaoyu5242/tweenlo-claude-plugin/issues)
 - Proprietary software, © CYBERBARD LTD. You may only use and run it unmodified, for use with Tweenlo. See [LICENSE](LICENSE).
-- This README and the example GIFs may be reposted freely. The plugin's code and other files stay under the license above.
+- This README may be reposted freely. The plugin's code and other files stay under the license above.
 - This repository is generated on each release, so pull requests can't be merged here.
