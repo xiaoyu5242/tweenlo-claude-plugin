@@ -1,6 +1,6 @@
 {
   "name": "tweenlo",
-  "version": "0.1.23",
+  "version": "0.1.24",
   "description": "Turn an article into an animated explainer video by chatting with Claude. It writes the script, draws every scene and saves it to your Tweenlo account.",
   "keywords": ["animation", "explainer video", "explainer animation", "storytelling", "science explainer", "article to video", "motion graphics", "education", "narration"],
   "author": { "name": "CYBERBARD LTD" },

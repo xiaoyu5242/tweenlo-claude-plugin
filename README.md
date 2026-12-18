@@ -23,6 +23,11 @@ These short clips were all made by Claude with this plugin, from an article. Eve
 
 Your episode page shows the real project ID to use in place of ep_xxx.
 
+## Connect from another MCP client
+- **Endpoint:** `https://tweenlo.com/api/mcp` (Streamable HTTP)
+- **Auth:** OAuth. Your client opens a Tweenlo sign-in page the first time it connects.
+- **Tools:** `get_project` (read a project's script, shots and modules), `save_script` and `edit_script` (write or change the script and subtitles), `save_shot` (save one shot's drawing code), `get_module`, `save_module` and `update_module` (shared characters and props reused across shots).
+
 ## Your data
 - **Saved to your Tweenlo account:** your article, the script and subtitles, the art style, the animation code, and the names of data packages it uses (such as world maps). Don't submit content you don't want stored there.
 - **Never sent by the plugin:** audio. Voice-over is added on the website.
