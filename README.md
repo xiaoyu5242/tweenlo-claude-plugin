@@ -1,5 +1,7 @@
 # Tweenlo plugin
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xiaoyu5242-tweenlo-claude-plugin-82cdf28d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xiaoyu5242-tweenlo-claude-plugin-82cdf28d)
+
 Turn an article into an animated explainer video, just by chatting with Claude. Claude writes the script and draws every scene. The result is saved to your [Tweenlo](https://tweenlo.com) account, where you add your voice, preview it and export the video.
 
 ## What you can make
